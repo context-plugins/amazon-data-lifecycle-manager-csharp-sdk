@@ -1,3 +1,4 @@
+using System;
 using AmazonDataLifecycleManager.Core.Models;
 
 namespace AmazonDataLifecycleManager.Servers;
@@ -7,10 +8,17 @@ public class DefaultOptions
     public ProductionOptions Production { get; set; } = new();
 
     internal UrlTemplate Resolve(ServerEnvironment environment, string path) =>
-        environment.Match(() => new UrlTemplate(
-            Production.BaseUrl,
-            path,
-            [new ServerVariable("region", Production.Region)]));
+        environment switch
+        {
+            ServerEnvironment.Production => new UrlTemplate(
+                Production.BaseUrl,
+                path,
+                [new ServerVariable("region", Production.Region)]),
+            _ => throw new ArgumentOutOfRangeException(
+                nameof(environment),
+                environment,
+                $"{nameof(ServerEnvironment)} holds no known value.")
+        };
 
     public class ProductionOptions
     {
