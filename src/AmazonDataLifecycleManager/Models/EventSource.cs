@@ -8,8 +8,9 @@ public record EventSource
     /// <summary>
     /// The source of the event. Currently only managed CloudWatch Events rules are supported.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("Type")]
-    public string Type { get; } = "MANAGED_CWE";
+    public string Type { get; private init; } = "MANAGED_CWE";
 
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     [JsonPropertyName("Parameters")]

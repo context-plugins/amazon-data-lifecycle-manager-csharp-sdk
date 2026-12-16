@@ -11,6 +11,7 @@ Accessor: `client.LifecyclePolicies` · Source: `src/AmazonDataLifecycleManager/
 - **Auth**: `options.Sigv4`
 - **Signature**: `CreateLifecyclePolicy(CreateLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `CreateLifecyclePolicyResponse`
+- **Result**: `Task<ApiResult<CreateLifecyclePolicyResponse, CreateLifecyclePolicyError>> CreateLifecyclePolicyAsResult(CreateLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateLifecyclePolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -30,6 +31,7 @@ Accessor: `client.LifecyclePolicies` · Source: `src/AmazonDataLifecycleManager/
 - **Signature**: `DeleteLifecyclePolicy(DeleteLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PolicyId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteLifecyclePolicyError>> DeleteLifecyclePolicyAsResult(DeleteLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteLifecyclePolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.LifecyclePolicies` · Source: `src/AmazonDataLifecycleManager/
 - **Signature**: `GetLifecyclePolicies(GetLifecyclePoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `policyIds` ← `PolicyIds`, `state` ← `State`, `resourceTypes` ← `ResourceTypes`, `targetTags` ← `TargetTags`, `tagsToAdd` ← `TagsToAdd`, `defaultPolicyType` ← `DefaultPolicyType`
 - **Returns**: `GetLifecyclePoliciesResponse`
+- **Result**: `Task<ApiResult<GetLifecyclePoliciesResponse, GetLifecyclePoliciesError>> GetLifecyclePoliciesAsResult(GetLifecyclePoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLifecyclePoliciesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -69,6 +72,7 @@ Accessor: `client.LifecyclePolicies` · Source: `src/AmazonDataLifecycleManager/
 - **Signature**: `GetLifecyclePolicy(GetLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PolicyId`
 - **Returns**: `GetLifecyclePolicyResponse`
+- **Result**: `Task<ApiResult<GetLifecyclePolicyResponse, GetLifecyclePolicyError>> GetLifecyclePolicyAsResult(GetLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetLifecyclePolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +91,7 @@ Accessor: `client.LifecyclePolicies` · Source: `src/AmazonDataLifecycleManager/
 - **Signature**: `UpdateLifecyclePolicy(UpdateLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `PolicyId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, UpdateLifecyclePolicyError>> UpdateLifecyclePolicyAsResult(UpdateLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateLifecyclePolicyError>` — **Case A (typed)**
 - **Error accessors**: `TryGetInvalidRequestException([NotNullWhen(true)] out InvalidRequestException? value)` [400] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetLimitExceededException([NotNullWhen(true)] out LimitExceededException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

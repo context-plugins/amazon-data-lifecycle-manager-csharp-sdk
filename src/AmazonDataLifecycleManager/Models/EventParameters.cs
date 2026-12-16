@@ -11,8 +11,9 @@ public record EventParameters
     /// <summary>
     /// The type of event. Currently, only snapshot sharing events are supported.
     /// </summary>
+    [JsonInclude]
     [JsonPropertyName("EventType")]
-    public string EventType { get; } = "shareSnapshot";
+    public string EventType { get; private init; } = "shareSnapshot";
 
     /// <summary>
     /// The IDs of the Amazon Web Services accounts that can trigger policy by sharing snapshots with your account. The policy only runs if one of the specified Amazon Web Services accounts shares a snapshot with your account.

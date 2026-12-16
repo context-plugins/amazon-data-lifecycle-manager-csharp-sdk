@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<CreateLifecyclePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecyclePolicies.CreateLifecyclePolicyAsResult(new CreateLifecyclePolicyRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateLifecyclePolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -67,6 +91,8 @@ catch (ApiException<CreateLifecyclePolicyError> ex)
 **OnSuccess**: <code>[CreateLifecyclePolicyResponse](src/AmazonDataLifecycleManager/Models/CreateLifecyclePolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataLifecycleManager/Core/Exceptions/ApiException.cs)&lt;[CreateLifecyclePolicyError](src/AmazonDataLifecycleManager/Errors/CreateLifecyclePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateLifecyclePolicyResponse, CreateLifecyclePolicyError&gt;&gt; CreateLifecyclePolicyAsResult(CreateLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -118,6 +144,33 @@ catch (ApiException<DeleteLifecyclePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecyclePolicies.DeleteLifecyclePolicyAsResult(new DeleteLifecyclePolicyRequest
+{
+    PolicyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -136,6 +189,8 @@ catch (ApiException<DeleteLifecyclePolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataLifecycleManager/Core/Exceptions/ApiException.cs)&lt;[DeleteLifecyclePolicyError](src/AmazonDataLifecycleManager/Errors/DeleteLifecyclePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteLifecyclePolicyError&gt;&gt; DeleteLifecyclePolicyAsResult(DeleteLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -184,6 +239,30 @@ catch (ApiException<GetLifecyclePoliciesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecyclePolicies.GetLifecyclePoliciesAsResult(new GetLifecyclePoliciesRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetLifecyclePoliciesResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -202,6 +281,8 @@ catch (ApiException<GetLifecyclePoliciesError> ex)
 **OnSuccess**: <code>[GetLifecyclePoliciesResponse](src/AmazonDataLifecycleManager/Models/GetLifecyclePoliciesResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataLifecycleManager/Core/Exceptions/ApiException.cs)&lt;[GetLifecyclePoliciesError](src/AmazonDataLifecycleManager/Errors/GetLifecyclePoliciesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetLifecyclePoliciesResponse, GetLifecyclePoliciesError&gt;&gt; GetLifecyclePoliciesAsResult(GetLifecyclePoliciesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -253,6 +334,33 @@ catch (ApiException<GetLifecyclePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecyclePolicies.GetLifecyclePolicyAsResult(new GetLifecyclePolicyRequest
+{
+    PolicyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetLifecyclePolicyResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetResourceNotFoundException(out var payload))
+    {
+        // TODO: Handle 'payload' of type ResourceNotFoundException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -271,6 +379,8 @@ catch (ApiException<GetLifecyclePolicyError> ex)
 **OnSuccess**: <code>[GetLifecyclePolicyResponse](src/AmazonDataLifecycleManager/Models/GetLifecyclePolicyResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataLifecycleManager/Core/Exceptions/ApiException.cs)&lt;[GetLifecyclePolicyError](src/AmazonDataLifecycleManager/Errors/GetLifecyclePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetLifecyclePolicyResponse, GetLifecyclePolicyError&gt;&gt; GetLifecyclePolicyAsResult(GetLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -322,6 +432,33 @@ catch (ApiException<UpdateLifecyclePolicyError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.LifecyclePolicies.UpdateLifecyclePolicyAsResult(new UpdateLifecyclePolicyRequest
+{
+    PolicyId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -340,6 +477,8 @@ catch (ApiException<UpdateLifecyclePolicyError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataLifecycleManager/Core/Exceptions/ApiException.cs)&lt;[UpdateLifecyclePolicyError](src/AmazonDataLifecycleManager/Errors/UpdateLifecyclePolicyError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UpdateLifecyclePolicyError&gt;&gt; UpdateLifecyclePolicyAsResult(UpdateLifecyclePolicyRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -395,6 +534,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -413,6 +579,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonDataLifecycleManager/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataLifecycleManager/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonDataLifecycleManager/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -461,6 +629,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -479,6 +671,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataLifecycleManager/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonDataLifecycleManager/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -531,6 +725,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInvalidRequestException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InvalidRequestException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -549,6 +771,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonDataLifecycleManager/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonDataLifecycleManager/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
